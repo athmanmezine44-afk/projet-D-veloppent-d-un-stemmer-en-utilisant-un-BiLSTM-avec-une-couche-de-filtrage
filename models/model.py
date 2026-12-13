@@ -10,6 +10,6 @@ from models.embedding import CharacterEmbedding
 from models.feature_gate import FeatureGate
 
 
-def build_model(vocab_size, emb_dim=64, hidden_dim=128):
+def build_model(vocab_size, emb_dim=64, hidden_dim=128, dropout=0.3):
     return Stemmer(CharacterEmbedding(vocab_size, emb_dim), BiLSTMEncoder(emb_dim, hidden_dim),
-                   FeatureGate(2 * hidden_dim), StemHead(hidden_dim))
+                   FeatureGate(2 * hidden_dim), StemHead(hidden_dim, dropout))

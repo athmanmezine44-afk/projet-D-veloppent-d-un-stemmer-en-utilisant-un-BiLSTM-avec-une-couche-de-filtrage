@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parent
 SPLITS = ROOT / "dataset" / "splits"
 CKPT = ROOT / "checkpoints" / "best.pt"
 HISTORY = ROOT / "results" / "training_history.json"
-EPOCHS = int(sys.argv[1]) if len(sys.argv) > 1 else 10
-EMB_DIM, HIDDEN_DIM, BATCH, LR, SEED = 64, 128, 64, 1e-3, 42
+EPOCHS = int(sys.argv[1]) if len(sys.argv) > 1 else 15  # maximum ; l'arrêt anticipé s'arrête avant
+EMB_DIM, HIDDEN_DIM, BATCH, LR, SEED, PATIENCE = 64, 128, 64, 1e-3, 42, 3
 
 
 def load_split(name, char2id):
@@ -42,7 +42,8 @@ def main():
                                            generator=torch.Generator().manual_seed(SEED))
     model = build_model(len(char2id), EMB_DIM, HIDDEN_DIM)
     CKPT.parent.mkdir(exist_ok=True)
-    history = fit(model, loader(train, True), loader(val, False), epochs=EPOCHS, lr=LR, checkpoint=CKPT, seed=SEED)
+    history = fit(model, loader(train, True), loader(val, False), epochs=EPOCHS, lr=LR, checkpoint=CKPT, seed=SEED,
+                  patience=PATIENCE)
 
     test_metrics = run_epoch(model, loader(test, False))  # meilleur modèle (rechargé par fit)
     print("TEST |", " | ".join(f"{k} {v:.4f}" for k, v in test_metrics.items()))
@@ -52,7 +53,7 @@ def main():
 
     HISTORY.parent.mkdir(exist_ok=True)
     HISTORY.write_text(json.dumps({"config": {"emb_dim": EMB_DIM, "hidden_dim": HIDDEN_DIM, "batch": BATCH,
-                                              "lr": LR, "epochs": EPOCHS, "seed": SEED},
+                                              "lr": LR, "epochs": EPOCHS, "seed": SEED, "patience": PATIENCE},
                                    "history": history, "test": test_metrics}, ensure_ascii=False, indent=2),
                        encoding="utf-8")
 

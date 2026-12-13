@@ -32,12 +32,13 @@ class StemHead(nn.Module):
     À la prédiction : predict() = sigmoïde puis seuil.
     """
 
-    def __init__(self, hidden_dim):
+    def __init__(self, hidden_dim, dropout=0.0):
         super().__init__()
+        self.dropout = nn.Dropout(dropout)  # actif seulement en model.train()
         self.linear = nn.Linear(2 * hidden_dim, 1)
 
     def forward(self, h):
-        return self.linear(h).squeeze(-1)
+        return self.linear(self.dropout(h)).squeeze(-1)
 
     @torch.no_grad()
     def predict(self, h, mask=None, threshold=0.5):

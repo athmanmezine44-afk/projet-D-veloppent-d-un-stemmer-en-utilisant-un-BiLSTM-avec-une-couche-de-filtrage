@@ -1,2 +1,2 @@
-﻿train 139269 | validation 20183 | test 40076 | vocab 38
-epoch  1 | train loss 0.0914 f1 0.9734 | val loss 0.0719 f1 0.9797 exact 0.8594
+﻿train 139435 | validation 20199 | test 39894 | vocab 38
+epoch  1 | train loss 0.0912 f1 0.9735 | val loss 0.0702 f1 0.9799 exact 0.8600

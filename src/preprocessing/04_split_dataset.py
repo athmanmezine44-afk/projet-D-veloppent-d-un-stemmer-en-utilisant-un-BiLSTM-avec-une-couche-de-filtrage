@@ -4,7 +4,7 @@ import os
 from sklearn.model_selection import GroupShuffleSplit
 
 # Chemins
-INPUT_FILE = "dataset/processed/dataset_with_labels.tsv"
+INPUT_FILE = "dataset/processed/dataset_harmonized.tsv"  # sortie de l'étape 03b
 OUTPUT_DIR = "dataset/splits"
 
 # Charger les données

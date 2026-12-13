@@ -65,8 +65,11 @@ def run_epoch(model, loader, optimizer=None, pos_weight=None):
             "exact_stem_acc": s["exact"] / s["words"]}
 
 
-def fit(model, train_loader, val_loader, epochs=10, lr=1e-3, pos_weight=None, checkpoint=None, seed=42):
+def fit(model, train_loader, val_loader, epochs=10, lr=1e-3, pos_weight=None, checkpoint=None, seed=42,
+        patience=None):
     """Tâche 10a : entraîne avec Adam, garde les poids de la meilleure loss de validation.
+
+    patience : arrêt anticipé après ce nombre d'epochs sans amélioration de la loss de validation.
 
     pos_weight : torch.tensor([...]) si on veut compenser le déséquilibre des labels.
     checkpoint : chemin où sauvegarder le meilleur state_dict.
@@ -74,7 +77,7 @@ def fit(model, train_loader, val_loader, epochs=10, lr=1e-3, pos_weight=None, ch
     """
     torch.manual_seed(seed)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
-    best_loss, best_state, history = float("inf"), None, []
+    best_loss, best_state, best_epoch, history = float("inf"), None, 0, []
     for epoch in range(1, epochs + 1):
         tr = run_epoch(model, train_loader, optimizer, pos_weight)
         va = run_epoch(model, val_loader, pos_weight=pos_weight)
@@ -83,8 +86,11 @@ def fit(model, train_loader, val_loader, epochs=10, lr=1e-3, pos_weight=None, ch
         print(f"epoch {epoch:2d} | train loss {tr['loss']:.4f} f1 {tr['f1']:.4f} "
               f"| val loss {va['loss']:.4f} f1 {va['f1']:.4f} exact {va['exact_stem_acc']:.4f}", flush=True)
         if va["loss"] < best_loss:
-            best_loss, best_state = va["loss"], copy.deepcopy(model.state_dict())
+            best_loss, best_state, best_epoch = va["loss"], copy.deepcopy(model.state_dict()), epoch
             if checkpoint:
                 torch.save(best_state, checkpoint)
+        elif patience and epoch - best_epoch >= patience:
+            print(f"arrêt anticipé : pas d'amélioration depuis l'epoch {best_epoch}")
+            break
     model.load_state_dict(best_state)
     return history
