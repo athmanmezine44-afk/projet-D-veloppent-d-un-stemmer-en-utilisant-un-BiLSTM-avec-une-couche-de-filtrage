@@ -2,3 +2,4 @@
 epoch  1 | train loss 0.0912 f1 0.9735 | val loss 0.0702 f1 0.9799 exact 0.8600
 epoch  2 | train loss 0.0640 f1 0.9817 | val loss 0.0634 f1 0.9822 exact 0.8806
 epoch  3 | train loss 0.0582 f1 0.9835 | val loss 0.0621 f1 0.9827 exact 0.8830
+epoch  4 | train loss 0.0535 f1 0.9850 | val loss 0.0617 f1 0.9825 exact 0.8820
