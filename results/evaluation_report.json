@@ -1,49 +1,49 @@
 {
   "checkpoint": "best.pt",
-  "test_mots": 40076,
+  "test_mots": 39894,
   "par_caractere": {
-    "loss": 0.0648,
-    "acc": 0.9745,
-    "precision": 0.9849,
-    "recall": 0.978,
-    "f1": 0.9814,
-    "exact_stem_acc": 0.8705
+    "loss": 0.0638,
+    "acc": 0.9756,
+    "precision": 0.9845,
+    "recall": 0.9797,
+    "f1": 0.9821,
+    "exact_stem_acc": 0.8805
   },
-  "exact_stem_accuracy": 0.8724,
+  "exact_stem_accuracy": 0.8826,
   "reference_sans_stemming": {
     "regle": "stem = mot entier",
-    "exact_stem_accuracy": 0.153
+    "exact_stem_accuracy": 0.1479
   },
   "exact_par_structure": {
-    "prefixe": 0.8991,
-    "prefixe + suffixe": 0.9089,
-    "sans_affixe": 0.8282,
-    "suffixe": 0.7693
+    "prefixe": 0.9163,
+    "prefixe + suffixe": 0.9096,
+    "sans_affixe": 0.8505,
+    "suffixe": 0.784
   },
   "exact_par_longueur": {
     "1": 1.0,
-    "2": 0.9286,
-    "3": 0.89,
-    "4": 0.8643,
-    "5": 0.8348,
-    "6": 0.8649,
-    "7": 0.8819,
-    "8": 0.8943,
-    "9": 0.8949,
-    "10": 0.8879,
-    "11": 0.8775,
-    "12+": 0.8624
+    "2": 0.9683,
+    "3": 0.8864,
+    "4": 0.8709,
+    "5": 0.8646,
+    "6": 0.8784,
+    "7": 0.8929,
+    "8": 0.8992,
+    "9": 0.892,
+    "10": 0.8865,
+    "11": 0.8352,
+    "12+": 0.8352
   },
   "erreurs": {
-    "total": 5114,
+    "total": 4683,
     "par_type": {
-      "stem_trop_court (stem coupé)": 2925,
-      "stem_trop_long (affixe gardé)": 1988,
-      "stem_decale": 201
+      "stem_trop_court (stem coupé)": 2575,
+      "stem_trop_long (affixe gardé)": 1919,
+      "stem_decale": 189
     },
     "seulement_ta_marbuta": {
-      "n": 708,
-      "pct_des_erreurs": 13.84
+      "n": 0,
+      "pct_des_erreurs": 0.0
     },
     "fichier": "results/test_errors.csv"
   }
