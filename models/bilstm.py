@@ -44,3 +44,15 @@ class StemHead(nn.Module):
         """1 = caractère du stem, 0 = affixe ; 0 aussi sur le padding si mask est donné."""
         pred = (torch.sigmoid(self(h)) >= threshold).long()
         return pred * mask if mask is not None else pred
+
+
+class Stemmer(nn.Module):
+    """Modèle complet. embedding (5) et gate (7) viennent de Taoufik, selon le contrat :
+    embedding : (B, L) ids -> (B, L, E) ; gate : (B, L, 2H) -> (B, L, 2H)."""
+
+    def __init__(self, embedding, encoder, gate, head):
+        super().__init__()
+        self.embedding, self.encoder, self.gate, self.head = embedding, encoder, gate, head
+
+    def forward(self, X, lengths):
+        return self.head(self.gate(self.encoder(self.embedding(X), lengths)))
