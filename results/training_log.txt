@@ -3,3 +3,18 @@ epoch  1 | train loss 0.0912 f1 0.9735 | val loss 0.0702 f1 0.9799 exact 0.8600
 epoch  2 | train loss 0.0640 f1 0.9817 | val loss 0.0634 f1 0.9822 exact 0.8806
 epoch  3 | train loss 0.0582 f1 0.9835 | val loss 0.0621 f1 0.9827 exact 0.8830
 epoch  4 | train loss 0.0535 f1 0.9850 | val loss 0.0617 f1 0.9825 exact 0.8820
+epoch  5 | train loss 0.0492 f1 0.9863 | val loss 0.0623 f1 0.9823 exact 0.8812
+epoch  6 | train loss 0.0449 f1 0.9875 | val loss 0.0660 f1 0.9820 exact 0.8784
+epoch  7 | train loss 0.0406 f1 0.9888 | val loss 0.0703 f1 0.9813 exact 0.8750
+arrêt anticipé : pas d'amélioration depuis l'epoch 4
+TEST | loss 0.0638 | acc 0.9756 | precision 0.9845 | recall 0.9797 | f1 0.9821 | exact_stem_acc 0.8805
+          تزيد -> تزيد         (attendu : تزيد)
+        بوعدها -> وعد          (attendu : وعد)
+      لضحيتكما -> ضحي          (attendu : ضحي)
+          أدخل -> أدخل         (attendu : أدخل)
+     بمستيقنين -> مستيقنين     (attendu : مستيقنين)
+        وجعلوا -> جعلوا        (attendu : جعل)
+         بتولي -> تولي         (attendu : تولي)
+       فبنبلهم -> نبل          (attendu : نبل)
+     وبمغربلنا -> مغربل        (attendu : مغربل)
+         فدغال -> دغال         (attendu : دغال)
