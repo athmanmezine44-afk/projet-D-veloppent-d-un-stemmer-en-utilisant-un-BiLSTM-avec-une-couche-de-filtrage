@@ -21,19 +21,24 @@ def normalize(word):
 
 
 @torch.no_grad()
-def predict_stems(words, model, char2id, threshold=0.5):
-    """Renvoie le stem de chaque mot.
+def segment(words, model, char2id, threshold=0.5):
+    """Renvoie (mot normalisé, début, fin, probabilités) pour chaque mot.
 
-    Le stem est un seul bloc : on garde du premier au dernier caractère prédit 1.
-    Si aucun caractère n'est prédit 1, on renvoie le mot entier (rien n'est retiré).
+    Le stem est un seul bloc : mot[début:fin], du premier au dernier caractère prédit 1.
+    Si aucun caractère n'est prédit 1, le stem est le mot entier (rien n'est retiré).
     """
     model.eval()
     words = [normalize(w) for w in words]
     batch = [([char2id.get(ch, UNK_IDX) for ch in w], [0] * len(w)) for w in words]
     X, _, mask, lengths = pad_batch(batch)
-    is_stem = (torch.sigmoid(model(X, lengths)) >= threshold) & mask
-    stems = []
-    for w, row in zip(words, is_stem):
-        idx = row.nonzero().flatten().tolist()
-        stems.append(w[idx[0]:idx[-1] + 1] if idx else w)
-    return stems
+    probs = torch.sigmoid(model(X, lengths))
+    out = []
+    for w, p in zip(words, probs):
+        p = p[:len(w)].tolist()
+        idx = [i for i, v in enumerate(p) if v >= threshold]
+        out.append((w, idx[0], idx[-1] + 1, p) if idx else (w, 0, len(w), p))
+    return out
+
+
+def predict_stems(words, model, char2id, threshold=0.5):
+    return [w[a:b] for w, a, b, _ in segment(words, model, char2id, threshold)]

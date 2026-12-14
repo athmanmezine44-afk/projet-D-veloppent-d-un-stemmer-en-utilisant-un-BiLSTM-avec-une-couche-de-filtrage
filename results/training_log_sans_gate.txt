@@ -1,0 +1,21 @@
+﻿train 139435 | validation 20199 | test 39894 | vocab 38
+modèle : SANS Feature Gate (identité)
+epoch  1 | train loss 0.0951 f1 0.9726 | val loss 0.0753 f1 0.9786 exact 0.8481
+epoch  2 | train loss 0.0698 f1 0.9802 | val loss 0.0697 f1 0.9806 exact 0.8667
+epoch  3 | train loss 0.0644 f1 0.9818 | val loss 0.0694 f1 0.9806 exact 0.8649
+epoch  4 | train loss 0.0601 f1 0.9831 | val loss 0.0685 f1 0.9811 exact 0.8691
+epoch  5 | train loss 0.0558 f1 0.9844 | val loss 0.0707 f1 0.9802 exact 0.8625
+epoch  6 | train loss 0.0518 f1 0.9857 | val loss 0.0730 f1 0.9804 exact 0.8645
+epoch  7 | train loss 0.0478 f1 0.9868 | val loss 0.0772 f1 0.9790 exact 0.8558
+arrêt anticipé : pas d'amélioration depuis l'epoch 4
+TEST | loss 0.0697 | acc 0.9734 | precision 0.9844 | recall 0.9765 | f1 0.9804 | exact_stem_acc 0.8665
+          تزيد -> تزيد         (attendu : تزيد)
+        بوعدها -> وعد          (attendu : وعد)
+      لضحيتكما -> ضحي          (attendu : ضحي)
+          أدخل -> أدخل         (attendu : أدخل)
+     بمستيقنين -> مستيقنين     (attendu : مستيقنين)
+        وجعلوا -> جعلوا        (attendu : جعل)
+         بتولي -> تولي         (attendu : تولي)
+       فبنبلهم -> نبل          (attendu : نبل)
+     وبمغربلنا -> مغربل        (attendu : مغربل)
+         فدغال -> دغال         (attendu : دغال)

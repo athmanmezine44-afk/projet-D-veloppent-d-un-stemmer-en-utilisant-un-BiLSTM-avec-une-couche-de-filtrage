@@ -24,6 +24,9 @@ def test_full_model_with_taoufik_modules():
     from models.model import build_model
     X, _, _, lengths = pad_batch([([5, 6, 7], [0, 1, 1]), ([8], [1])])
     assert build_model(VOCAB_SIZE, E, H)(X, lengths).shape == (2, 3)
+    no_gate = build_model(VOCAB_SIZE, E, H, gate=False)
+    assert no_gate(X, lengths).shape == (2, 3)
+    assert not any(k.startswith("gate.") for k in no_gate.state_dict())  # le gate est vraiment retiré
 
 
 def test_pad_batch_hand_written():

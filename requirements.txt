@@ -1,0 +1,7 @@
+# versions testées : Python 3.13, Windows / Google Colab
+torch>=2.0
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+streamlit>=1.40
+pytest>=8.0

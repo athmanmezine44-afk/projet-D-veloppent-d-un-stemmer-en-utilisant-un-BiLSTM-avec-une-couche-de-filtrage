@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+.pytest_cache/
+# fichiers intermédiaires, régénérés par le pipeline (voir README)
+dataset/processed/cleaned_dataset.tsv
+dataset/processed/encoded.npz
+dataset/processed/vocab.json

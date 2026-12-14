@@ -1,0 +1,130 @@
+{
+  "source": "dataset/processed/cleaned_dataset.tsv",
+  "sorties": [
+    "dataset/processed/encoded.npz",
+    "dataset/processed/vocab.json",
+    "dataset/processed/vocab.csv",
+    "dataset/processed/final_dataset.csv"
+  ],
+  "normalisation": "NFC + suppression diacritiques et tatweel ; lettres arabes conservées telles quelles",
+  "vocabulaire": {
+    "taille": 38,
+    "speciaux": {
+      "<PAD>": 0,
+      "<UNK>": 1
+    },
+    "caracteres": "ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي"
+  },
+  "max_len": 18,
+  "formes": {
+    "X": [
+      199528,
+      18
+    ],
+    "y": [
+      199528,
+      18
+    ],
+    "mask": [
+      199528,
+      18
+    ],
+    "lengths": [
+      199528
+    ]
+  },
+  "dtypes": {
+    "X": "int64",
+    "y": "int8",
+    "mask": "bool",
+    "lengths": "int64"
+  },
+  "padding_pct": 62.95,
+  "labels_vrais_caracteres": {
+    "0": 416359,
+    "1": 914363
+  },
+  "distribution_longueurs": {
+    "1": 10,
+    "2": 276,
+    "3": 3927,
+    "4": 17476,
+    "5": 32249,
+    "6": 42351,
+    "7": 41767,
+    "8": 31609,
+    "9": 17896,
+    "10": 7556,
+    "11": 2741,
+    "12": 1007,
+    "13": 399,
+    "14": 175,
+    "15": 52,
+    "16": 25,
+    "17": 9,
+    "18": 3
+  },
+  "exemple": {
+    "mot": "ولينصرن",
+    "X": [
+      35,
+      31,
+      37,
+      33,
+      22,
+      18,
+      33,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "y": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mask": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

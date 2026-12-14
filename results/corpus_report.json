@@ -1,0 +1,121 @@
+{
+  "corpus": "corpus_stemming_5168.csv",
+  "lignes_valides": 5166,
+  "lignes_ignorees": {
+    "ligne_vide": 2
+  },
+  "caracteres_inconnus": {},
+  "modeles": {
+    "best.pt": {
+      "par_caractere": {
+        "loss": 0.1712,
+        "acc": 0.9585,
+        "precision": 0.9699,
+        "recall": 0.9687,
+        "f1": 0.9693,
+        "exact_stem_acc": 0.8159
+      },
+      "exact_stem_accuracy": 0.8169,
+      "exact_hors_convention_suffixes": 0.872,
+      "reference_sans_stemming": 0.1649,
+      "par_structure": {
+        "prefixe": 0.7966,
+        "prefixe + suffixe": 0.8586,
+        "sans_affixe": 0.8345,
+        "suffixe": 0.8154
+      },
+      "erreurs": 946,
+      "exemples_erreurs": [
+        "لله -> لله (attendu له)",
+        "الذين -> ذين (attendu الذين)",
+        "أنعمت -> أنعمت (attendu أنعم)",
+        "عليهم -> علي (attendu هم)",
+        "ذلك -> ذل (attendu ذلك)",
+        "الصلاة -> صلا (attendu صلاة)",
+        "مما -> مما (attendu ما)",
+        "رزقناهم -> رزقنا (attendu رزق)",
+        "إليك -> إلي (attendu ك)",
+        "بالآخرة -> آخر (attendu آخرة)",
+        "هم -> م (attendu هم)",
+        "أولئك -> أولئ (attendu أولئك)",
+        "هم -> م (attendu هم)",
+        "لم -> م (attendu لم)",
+        "غشاوة -> غشاو (attendu غشاوة)"
+      ]
+    },
+    "best_sans_gate.pt": {
+      "par_caractere": {
+        "loss": 0.1824,
+        "acc": 0.9568,
+        "precision": 0.9669,
+        "recall": 0.9692,
+        "f1": 0.968,
+        "exact_stem_acc": 0.8045
+      },
+      "exact_stem_accuracy": 0.8074,
+      "exact_hors_convention_suffixes": 0.8599,
+      "reference_sans_stemming": 0.1649,
+      "par_structure": {
+        "prefixe": 0.7734,
+        "prefixe + suffixe": 0.8482,
+        "sans_affixe": 0.831,
+        "suffixe": 0.8112
+      },
+      "erreurs": 995,
+      "exemples_erreurs": [
+        "بسم -> بسم (attendu سم)",
+        "لله -> ه (attendu له)",
+        "الذين -> لذين (attendu الذين)",
+        "أنعمت -> أنعمت (attendu أنعم)",
+        "عليهم -> علي (attendu هم)",
+        "لا -> ا (attendu لا)",
+        "ذلك -> ذل (attendu ذلك)",
+        "فيه -> فيه (attendu في)",
+        "الصلاة -> صلا (attendu صلاة)",
+        "مما -> مما (attendu ما)",
+        "رزقناهم -> رزقنا (attendu رزق)",
+        "إليك -> إلي (attendu ك)",
+        "بالآخرة -> آخر (attendu آخرة)",
+        "هم -> م (attendu هم)",
+        "أولئك -> أولئ (attendu أولئك)"
+      ]
+    },
+    "best_v1.pt": {
+      "par_caractere": {
+        "loss": 0.1181,
+        "acc": 0.9581,
+        "precision": 0.9618,
+        "recall": 0.9767,
+        "f1": 0.9692,
+        "exact_stem_acc": 0.8198
+      },
+      "exact_stem_accuracy": 0.8213,
+      "exact_hors_convention_suffixes": 0.8544,
+      "reference_sans_stemming": 0.1649,
+      "par_structure": {
+        "prefixe": 0.8736,
+        "prefixe + suffixe": 0.8194,
+        "sans_affixe": 0.8791,
+        "suffixe": 0.7757
+      },
+      "erreurs": 923,
+      "exemples_erreurs": [
+        "بسم -> بسم (attendu سم)",
+        "لله -> لله (attendu له)",
+        "أنعمت -> أنعمت (attendu أنعم)",
+        "عليهم -> علي (attendu هم)",
+        "فيه -> فيه (attendu في)",
+        "يؤمنون -> يؤمنون (attendu يؤمن)",
+        "يقيمون -> يقيمون (attendu يقيم)",
+        "الصلاة -> صلا (attendu صلاة)",
+        "مما -> مما (attendu ما)",
+        "رزقناهم -> رزقنا (attendu رزق)",
+        "إليك -> إليك (attendu ك)",
+        "بالآخرة -> آخر (attendu آخرة)",
+        "أولئك -> أولئ (attendu أولئك)",
+        "قالوا -> قالو (attendu قال)",
+        "لقوا -> لقوا (attendu لق)"
+      ]
+    }
+  }
+}
